@@ -299,6 +299,7 @@ function Connect() {
     ["Instagram","https://www.instagram.com/panda.enterprises.712/"],
     ["TikTok","https://www.tiktok.com/@pandaenterprises712"],
     ["YouTube","https://www.youtube.com/@PandaEnterprises712"],
+    ["Pinterest","https://www.pinterest.com/pandaenterprises712/"],
     ["Snapchat","https://www.snapchat.com/add/pandaevents712"],
     ["Bluesky","https://bsky.app/profile/pandaenterprises.bsky.social"]
   ];
