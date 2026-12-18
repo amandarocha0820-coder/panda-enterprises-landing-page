@@ -301,6 +301,7 @@ function Connect() {
     ["YouTube","https://www.youtube.com/@PandaEnterprises712"],
     ["Pinterest","https://www.pinterest.com/pandaenterprises712/"],
     ["Snapchat","https://www.snapchat.com/add/pandaevents712"],
+    ["X","https://x.com/pandaevents712"],
     ["Bluesky","https://bsky.app/profile/pandaenterprises.bsky.social"]
   ];
   useEffect(()=>{
