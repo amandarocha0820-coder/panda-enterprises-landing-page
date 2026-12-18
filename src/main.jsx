@@ -290,7 +290,72 @@ function ServicesPage() {
   </div>;
 }
 
+function Connect() {
+  const [markets, setMarkets] = useState(null);
+  const [topic,setTopic] = useState("market dates and shopping news");
+  const [copied,setCopied] = useState(false);
+  const profiles = [
+    ["Facebook","https://www.facebook.com/PandaEnterprisesLLC"],
+    ["Instagram","https://www.instagram.com/panda.enterprises.712/"],
+    ["TikTok","https://www.tiktok.com/@pandaenterprises712"],
+    ["Bluesky","https://bsky.app/profile/pandaenterprises.bsky.social"]
+  ];
+  useEffect(()=>{
+    document.title="Connect with Panda Enterprises | Siouxland";
+    fetch(PUBLIC_API_URL+"?select=*&order=starts_at.asc",{headers:{apikey:PUBLIC_API_KEY}})
+      .then(r=>r.ok?r.json():Promise.reject())
+      .then(rows=>setMarkets(rows.filter(e=>e.vendor_enabled && /^https?:\/\//i.test(e.vendor_url) &&
+        ["open","waitlist"].includes(e.application_status) && Date.parse(e.starts_at)>Date.now())))
+      .catch(()=>setMarkets(false));
+  },[]);
+  const email="panda.enterprises.712@gmail.com";
+  const signup="mailto:"+email+"?subject="+encodeURIComponent("Panda email signup — "+topic)+"&body="+encodeURIComponent("Hi Amanda, please send me emails about "+topic+". Thank you!");
+  return <main className="pconnect">
+    <style>{`
+      .pconnect{min-height:100vh;background:linear-gradient(#eee3fc,#faf8fd 45%);color:#2b173f;text-align:center;padding:32px 16px 50px;font:16px/1.5 system-ui,sans-serif}
+      .pconnect section{max-width:540px;margin:auto;padding:0}
+      .pconnect img{width:106px;height:106px;object-fit:contain;background:white;border-radius:24px}
+      .pconnect h1{font-size:clamp(26px,6vw,38px);line-height:1.15;letter-spacing:-1px;margin:14px 0 6px;color:#281238}
+      .pconnect h2{font-size:20px;margin:24px 0 10px;color:#482162}
+      .pconnect p{margin:6px 0 15px;color:#564663;font-size:16px}
+      .pconnect :is(.link,select,button){display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;color:#43205d;font:600 16px/1.35 system-ui;text-decoration:none;border:1px solid #ddcde9;border-radius:15px;padding:15px;margin:8px 0;width:100%;box-sizing:border-box;text-align:left;cursor:pointer}
+      .pconnect .primary{background:#562080;color:white}
+      .pconnect .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .pconnect .grid a{margin:0}
+      .pconnect .link:hover,.pconnect button:hover{box-shadow:0 3px 12px #50227228;border-color:#763c9b}
+      .pconnect small{display:block;font-size:14px;overflow-wrap:anywhere}
+      .pconnect footer{margin-top:24px;background:none;color:#4b2767;padding:0}
+      .pconnect footer a{color:inherit;text-decoration:underline}
+    `}</style>
+    <section>
+      <a href="/"><img src={pandaLogo} alt="Panda Enterprises home"/></a>
+      <h1>Panda Enterprises LLC</h1>
+      <p>Creating experiences. Connecting communities.<br/>Siouxland and beyond.</p>
+      <a className="link primary" href="/events"><CalendarDays/>Explore upcoming events <span>→</span></a>
+      <details><summary className="link"><Store/>Vendor applications <span>＋</span></summary>
+        {markets?.length ? markets.map(e=><a className="link" key={e.id} href={e.vendor_url}><span>{e.title}<small>{displayEventDate(e.starts_at)}</small></span>{e.application_status==="open"?"Apply →":"Join waitlist →"}</a>) :
+        <p>{markets===null?"Loading…":markets===false?"Check individual event pages for application links.":"No open vendor forms listed right now."} <a href="/events">See all events</a></p>}
+      </details>
+      <h2>Follow us</h2>
+      <div className="grid">{profiles.map(([name,url])=><a className="link" key={name} href={url} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true">↗</span></a>)}</div>
+      <h2>Get updates by email</h2>
+      <label>What would you like to hear about?
+        <select value={topic} onChange={e=>setTopic(e.target.value)}>
+          <option value="market dates and shopping news">Market dates and shopping news</option>
+          <option value="vendor openings">Vendor openings</option>
+          <option value="market dates and vendor openings">Both</option>
+        </select>
+      </label>
+      <a className="link primary" href={signup}><Mail/>Request email updates <span>→</span></a>
+      <small>Send the prepared email to request updates, or write to {email}. Reply anytime to unsubscribe.</small>
+      <footer><button onClick={async()=>{try{await navigator.clipboard.writeText("https://pandaenterprises712.com/connect");setCopied(true)}catch{window.prompt("Copy this link","https://pandaenterprises712.com/connect")}}}>{copied?"Link copied!":"Copy this page’s link"} <span>⧉</span></button>
+      <a href="/">Home</a> · <a href={"mailto:"+email}>Contact us</a></footer>
+    </section>
+  </main>;
+}
+
 function Router() {
+  if (/^\/connect\/?$/.test(window.location.pathname)) return <Connect/>;
   if (window.location.pathname.startsWith('/events')) return <EventsPortal/>;
   if (window.location.pathname.startsWith('/services')) return <ServicesPage/>;
   return <App/>;
@@ -311,6 +376,7 @@ function App() {
           <nav>
             <a href="/services">Services</a>
             <a href="/events">Events</a>
+            <a href="/connect">Connect</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
