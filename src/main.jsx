@@ -303,6 +303,7 @@ function Connect() {
     ["Pinterest","https://www.pinterest.com/pandaenterprises712/"],
     ["Snapchat","https://www.snapchat.com/add/pandaevents712"],
     ["X","https://x.com/pandaevents712"],
+    ["Nextdoor","https://nextdoor.com/page/panda-enterprises-llc-sergeant-bluff-ia"],
     ["Bluesky","https://bsky.app/profile/pandaenterprises.bsky.social"]
   ];
   useEffect(()=>{
