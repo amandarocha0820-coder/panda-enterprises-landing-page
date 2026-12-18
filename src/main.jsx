@@ -297,6 +297,7 @@ function Connect() {
   const profiles = [
     ["Facebook","https://www.facebook.com/PandaEnterprisesLLC"],
     ["Instagram","https://www.instagram.com/panda.enterprises.712/"],
+    ["Threads","https://www.threads.com/@panda.enterprises.712"],
     ["TikTok","https://www.tiktok.com/@pandaenterprises712"],
     ["YouTube","https://www.youtube.com/@PandaEnterprises712"],
     ["Pinterest","https://www.pinterest.com/pandaenterprises712/"],
