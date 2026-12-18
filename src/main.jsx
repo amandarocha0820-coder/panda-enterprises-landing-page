@@ -298,6 +298,7 @@ function Connect() {
     ["Facebook","https://www.facebook.com/PandaEnterprisesLLC"],
     ["Instagram","https://www.instagram.com/panda.enterprises.712/"],
     ["TikTok","https://www.tiktok.com/@pandaenterprises712"],
+    ["Snapchat","https://www.snapchat.com/add/pandaevents712"],
     ["Bluesky","https://bsky.app/profile/pandaenterprises.bsky.social"]
   ];
   useEffect(()=>{
